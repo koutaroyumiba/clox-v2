@@ -18,6 +18,10 @@ $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c | $(BUILD_DIR)
 $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
 
+.PHONY: run
+run:
+	./$(BUILD_DIR)/$(TARGET)
+
 .PHONY: clean
 clean:
-	rm -f $(BUILD_DIR)/*.o $(TARGET)
+	rm -rf $(BUILD_DIR)
