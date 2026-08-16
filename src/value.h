@@ -18,5 +18,6 @@ typedef struct {
 } ValueArray;
 
 void initValueArray(ValueArray *array);
+void freeValueArray(ValueArray *array);
 
 #endif
