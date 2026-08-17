@@ -18,6 +18,11 @@
  * old=0, new=x -> allocate new block
  * old=x, new=0 -> free allocation
  * old=x, new=y -> reallocate existing
+ *
+ * @param {pointer} pointer of the allocated block
+ * @param {oldSize} size of the old allocation
+ * @param {newSize} size of hte new allocation
+ * @return {void}
  */
 void *reallocate(void *pointer, size_t oldSize, size_t newSize);
 
