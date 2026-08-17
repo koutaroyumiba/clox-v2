@@ -14,11 +14,14 @@ typedef enum {
  * int count;
  * int capacity;
  * uint8_t *code;
+ * int *lines;
+ * ValueArray constants;
  */
 typedef struct {
   int count;
   int capacity;
   uint8_t *code;
+  int *lines;
   ValueArray constants;
 } Chunk;
 
@@ -34,10 +37,11 @@ void initChunk(Chunk *chunk);
 void freeChunk(Chunk *chunk);
 /**
  * @param {chunk} pointer to the chunk we are writing a byte to
- * @param {byte} value to be added
+ * @param {byte} byte to be written
+ * @param {line} source line the byte came from
  * @return {void}
  */
-void writeChunk(Chunk *chunk, uint8_t byte);
+void writeChunk(Chunk *chunk, uint8_t byte, int line);
 /**
  * @param {chunk} pointer to the chunk we are adding the value to
  * @param {value} value to be added
