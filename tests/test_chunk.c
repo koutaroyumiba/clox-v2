@@ -11,7 +11,7 @@ void testChunk(void) {
   CHECK(chunk.constants.count == 0);
 
   // OP_RETURN check
-  writeChunk(&chunk, OP_RETURN);
+  writeChunk(&chunk, OP_RETURN, 1);
   CHECK(chunk.count == 1);
   CHECK(chunk.capacity == 8); // GROW_CAPACITY floor
   CHECK(chunk.code[0] == OP_RETURN);
@@ -25,8 +25,8 @@ void testChunk(void) {
   CHECK(chunk.constants.values[first] == 3.14);
 
   // OP_CONSTANT check
-  writeChunk(&chunk, OP_CONSTANT);
-  writeChunk(&chunk, (uint8_t)second);
+  writeChunk(&chunk, OP_CONSTANT, 1);
+  writeChunk(&chunk, (uint8_t)second, 1);
   CHECK(chunk.count == 3);
   CHECK(chunk.code[1] == OP_CONSTANT);
   CHECK(chunk.code[2] == second);
