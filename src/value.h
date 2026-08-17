@@ -21,4 +21,6 @@ void initValueArray(ValueArray *array);
 void freeValueArray(ValueArray *array);
 void writeValueArray(ValueArray *array, Value value);
 
+void printValue(Value value);
+
 #endif
