@@ -17,10 +17,26 @@ typedef struct {
   Value *values;
 } ValueArray;
 
+/**
+ * @param {array} array that we want to initialise
+ * @return {void}
+ */
 void initValueArray(ValueArray *array);
+/**
+ * @param {array} array that we want to free
+ * @return {void}
+ */
 void freeValueArray(ValueArray *array);
+/**
+ * @param {array} pointer to the array we are writing a value to
+ * @param {value} value to be added
+ * @return {void}
+ */
 void writeValueArray(ValueArray *array, Value value);
-
+/**
+ * @param {value} value to be printed
+ * @return {void}
+ */
 void printValue(Value value);
 
 #endif
