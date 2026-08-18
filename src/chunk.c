@@ -15,7 +15,7 @@ void initChunk(Chunk *chunk) {
 
 void freeChunk(Chunk *chunk) {
   FREE_ARRAY(uint8_t, chunk->code, chunk->capacity);
-  FREE_ARRAY(uint8_t, chunk->lines, chunk->lineCapacity);
+  FREE_ARRAY(LineInfo, chunk->lines, chunk->lineCapacity);
   freeValueArray(&chunk->constants);
   // reset chunk
   initChunk(chunk);
@@ -60,7 +60,7 @@ int addConstant(Chunk *chunk, Value value) {
 }
 
 int getLine(Chunk *chunk, int index) {
-  if (chunk->count - 1 < index) {
+  if (index < 0 || index >= chunk->count) {
     return -1;
   }
 
