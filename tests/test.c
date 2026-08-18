@@ -8,6 +8,7 @@ int main(void) {
 
   testValue();
   testChunk();
+  testLines();
 
   printf("%d/%d passed\n", testsRun - testsFailed, testsRun);
 

@@ -9,19 +9,31 @@ typedef enum {
   OP_RETURN,
 } OpCode;
 
-/**This is just a dynamic array
- *
+/**
+ * int line;	(line number)
+ * int count;	(no. of instructions on this line)
+ */
+typedef struct {
+  int line;
+  int count;
+} LineInfo;
+
+/**
  * int count;
  * int capacity;
  * uint8_t *code;
- * int *lines;
+ * int lineCount;
+ * int lineCapacity;
+ * LineInfo *lines;
  * ValueArray constants;
  */
 typedef struct {
   int count;
   int capacity;
   uint8_t *code;
-  int *lines;
+  int lineCount;
+  int lineCapacity;
+  LineInfo *lines;
   ValueArray constants;
 } Chunk;
 
@@ -48,5 +60,12 @@ void writeChunk(Chunk *chunk, uint8_t byte, int line);
  * @return {int} index of the appended constant
  */
 int addConstant(Chunk *chunk, Value value);
+
+/**
+ * @param {chunk} chunk that contains the instruction
+ * @param {index} index of the instruction
+ * @return {int} line number for that instruction
+ */
+int getLine(Chunk *chunk, int index);
 
 #endif

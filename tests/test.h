@@ -18,5 +18,6 @@ extern int testsFailed;
 
 void testChunk(void);
 void testValue(void);
+void testLines(void);
 
 #endif
