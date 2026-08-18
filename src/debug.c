@@ -17,11 +17,21 @@ static int simpleInstruction(const char *name, int offset) {
 }
 
 static int constantInstruction(const char *name, Chunk *chunk, int offset) {
-  uint8_t constant = chunk->code[offset + 1];
-  printf("%-16s %4d '", name, constant);
-  printValue(chunk->constants.values[constant]);
+  uint8_t index = chunk->code[offset + 1];
+  printf("%-16s %4d '", name, index);
+  printValue(chunk->constants.values[index]);
   printf("'\n");
   return offset + 2;
+}
+
+static int constantLongInstruction(const char *name, Chunk *chunk, int offset) {
+  uint32_t index = (uint32_t)chunk->code[offset + 1] |
+                   ((uint32_t)chunk->code[offset + 2] << 8) |
+                   ((uint32_t)chunk->code[offset + 3] << 16);
+  printf("%-16s %4d '", name, index);
+  printValue(chunk->constants.values[index]);
+  printf("'\n");
+  return offset + 4;
 }
 
 int disassembleInstruction(Chunk *chunk, int offset) {
@@ -36,6 +46,8 @@ int disassembleInstruction(Chunk *chunk, int offset) {
   switch (instruction) {
   case OP_CONSTANT:
     return constantInstruction("OP_CONSTANT", chunk, offset);
+  case OP_CONSTANT_LONG:
+    return constantLongInstruction("OP_CONSTANT_LONG", chunk, offset);
   case OP_RETURN:
     return simpleInstruction("OP_RETURN", offset);
   default:
