@@ -12,6 +12,9 @@ int main(void) {
   testLineRun();
   testConstantLong();
   testConstantLongRoundtrip();
+  testStack();
+  testStackReset();
+  testStackInterleaved();
 
   printf("%d/%d passed\n", testsRun - testsFailed, testsRun);
 

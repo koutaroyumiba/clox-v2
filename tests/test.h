@@ -22,5 +22,8 @@ void testLines(void);
 void testLineRun(void);
 void testConstantLong(void);
 void testConstantLongRoundtrip(void);
+void testStack(void);
+void testStackReset(void);
+void testStackInterleaved(void);
 
 #endif
