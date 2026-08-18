@@ -6,6 +6,7 @@
 
 typedef enum {
   OP_CONSTANT,
+  OP_CONSTANT_LONG,
   OP_RETURN,
 } OpCode;
 
@@ -57,11 +58,21 @@ void writeChunk(Chunk *chunk, uint8_t byte, int line);
 /**
  * @param {chunk} pointer to the chunk we are adding the value to
  * @param {value} value to be added
+ * @param {int} value to be added
+ * @param {line} source line the value came from
+ * @return {void}
+ */
+void writeConstant(Chunk *chunk, Value value, int line);
+/**
+ * @param {chunk} pointer to the chunk we are adding the value to
+ * @param {value} value to be added
  * @return {int} index of the appended constant
  */
 int addConstant(Chunk *chunk, Value value);
 
 /**
+ * This function will return -1 if the line number is not found
+ *
  * @param {chunk} chunk that contains the instruction
  * @param {index} index of the instruction
  * @return {int} line number for that instruction

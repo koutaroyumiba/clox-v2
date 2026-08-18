@@ -10,6 +10,8 @@ int main(void) {
   testChunk();
   testLines();
   testLineRun();
+  testConstantLong();
+  testConstantLongRoundtrip();
 
   printf("%d/%d passed\n", testsRun - testsFailed, testsRun);
 

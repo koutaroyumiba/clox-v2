@@ -20,5 +20,7 @@ void testChunk(void);
 void testValue(void);
 void testLines(void);
 void testLineRun(void);
+void testConstantLong(void);
+void testConstantLongRoundtrip(void);
 
 #endif
