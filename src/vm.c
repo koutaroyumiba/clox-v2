@@ -27,6 +27,12 @@ static InterpretResult run() {
   (vm.chunk->constants                                                         \
        .values[(vm.ip += 3, (uint32_t)vm.ip[-3] | ((uint32_t)vm.ip[-2] << 8) | \
                                 ((uint32_t)vm.ip[-1] << 16))])
+#define BINARY_OP(op)                                                          \
+  do {                                                                         \
+    Value b = pop();                                                           \
+    Value a = pop();                                                           \
+    push(a op b);                                                              \
+  } while (false);
 
   for (;;) {
 #ifdef DEBUG_TRACE_EXECUTION
@@ -55,6 +61,22 @@ static InterpretResult run() {
       push(-pop());
       break;
     }
+    case OP_ADD: {
+      BINARY_OP(+);
+      break;
+    }
+    case OP_SUBTRACT: {
+      BINARY_OP(-);
+      break;
+    }
+    case OP_MULTIPLY: {
+      BINARY_OP(*);
+      break;
+    }
+    case OP_DIVIDE: {
+      BINARY_OP(/);
+      break;
+    }
     case OP_RETURN: {
       printValue(pop());
       printf("\n");
@@ -66,6 +88,7 @@ static InterpretResult run() {
 #undef READ_BYTE
 #undef READ_CONSTANT
 #undef READ_CONSTANT_LONG
+#undef BINARY_OP
 }
 
 InterpretResult interpret(Chunk *chunk) {
