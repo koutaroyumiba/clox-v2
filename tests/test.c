@@ -15,6 +15,13 @@ int main(void) {
   testStack();
   testStackReset();
   testStackInterleaved();
+  testBinaryAdd();
+  testBinarySubtract();
+  testBinaryMultiply();
+  testBinaryDivide();
+  testBinaryStackEffect();
+  testBinaryNested();
+  testBinaryConstantLong();
 
   printf("%d/%d passed\n", testsRun - testsFailed, testsRun);
 

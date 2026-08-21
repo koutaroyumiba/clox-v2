@@ -25,5 +25,12 @@ void testConstantLongRoundtrip(void);
 void testStack(void);
 void testStackReset(void);
 void testStackInterleaved(void);
+void testBinaryAdd(void);
+void testBinarySubtract(void);
+void testBinaryMultiply(void);
+void testBinaryDivide(void);
+void testBinaryStackEffect(void);
+void testBinaryNested(void);
+void testBinaryConstantLong(void);
 
 #endif
