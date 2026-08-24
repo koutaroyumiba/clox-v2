@@ -34,4 +34,8 @@ Value pop();
 
 InterpretResult interpret(const char *source);
 
+// runs an already-built chunk; interpret() will route through this once the
+// compiler emits bytecode
+InterpretResult interpretChunk(Chunk *chunk);
+
 #endif

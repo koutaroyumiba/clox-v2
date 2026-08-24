@@ -30,7 +30,7 @@ static Value runBinary(Value a, uint8_t op, Value b) {
   writeChunk(&chunk, OP_RETURN, 1);
 
   initVM();
-  InterpretResult result = interpret(&chunk);
+  InterpretResult result = interpretChunk(&chunk);
   CHECK(result == INTERPRET_OK);
   Value value = lastResult();
 
@@ -84,7 +84,7 @@ void testBinaryStackEffect(void) {
   writeChunk(&chunk, OP_RETURN, 1);
 
   initVM();
-  CHECK(interpret(&chunk) == INTERPRET_OK);
+  CHECK(interpretChunk(&chunk) == INTERPRET_OK);
 
   // OP_ADD consumed two of the three operands and left one result, OP_RETURN
   // popped that result, so 1.0 is still on the stack
@@ -112,7 +112,7 @@ void testBinaryNested(void) {
   writeChunk(&chunk, OP_RETURN, 1);
 
   initVM();
-  CHECK(interpret(&chunk) == INTERPRET_OK);
+  CHECK(interpretChunk(&chunk) == INTERPRET_OK);
   CHECK(lastResult() == -1.5);
   CHECK(vm.stackTop == vm.stack); // nothing left over
 
@@ -135,7 +135,7 @@ void testBinaryConstantLong(void) {
   writeChunk(&chunk, OP_RETURN, 1);
 
   initVM();
-  CHECK(interpret(&chunk) == INTERPRET_OK);
+  CHECK(interpretChunk(&chunk) == INTERPRET_OK);
   CHECK(lastResult() == 6.0);
 
   freeVM();

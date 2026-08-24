@@ -23,6 +23,19 @@ int main(void) {
   testBinaryNested();
   testBinaryConstantLong();
 
+  testScannerSingleChars();
+  testScannerOperators();
+  testScannerWhitespace();
+  testScannerLines();
+  testScannerComments();
+  testScannerNumbers();
+  testScannerStrings();
+  testScannerErrors();
+  testScannerIdentifiers();
+  testScannerKeywords();
+  testScannerKeywordLookalikes();
+  testScannerProgram();
+
   printf("%d/%d passed\n", testsRun - testsFailed, testsRun);
 
   // nonzero exit so CI / make notices failures

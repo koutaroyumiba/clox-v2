@@ -33,4 +33,17 @@ void testBinaryStackEffect(void);
 void testBinaryNested(void);
 void testBinaryConstantLong(void);
 
+void testScannerSingleChars(void);
+void testScannerOperators(void);
+void testScannerWhitespace(void);
+void testScannerLines(void);
+void testScannerComments(void);
+void testScannerNumbers(void);
+void testScannerStrings(void);
+void testScannerErrors(void);
+void testScannerIdentifiers(void);
+void testScannerKeywords(void);
+void testScannerKeywordLookalikes(void);
+void testScannerProgram(void);
+
 #endif
