@@ -80,7 +80,22 @@ static void emitBytes(uint8_t byte1, uint8_t byte2) {
 
 static void emitReturn() { emitByte(OP_RETURN); }
 
+static int emitConstant(Value value) {
+  int index = writeConstant(currentChunk(), value, parser.previous.line);
+  if (index > UINT24_MAX) {
+    error("Too many constants in one chunk.");
+    return 0;
+  }
+
+  return (uint32_t)index;
+}
+
 static void endCompiler() { emitReturn(); }
+
+static void number() {
+  double value = strtod(parser.previous.start, NULL);
+  emitConstant(value);
+}
 
 bool compile(const char *source, Chunk *chunk) {
   initScanner(source);

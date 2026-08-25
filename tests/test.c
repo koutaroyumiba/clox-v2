@@ -12,6 +12,7 @@ int main(void) {
   testLineRun();
   testConstantLong();
   testConstantLongRoundtrip();
+  testConstantReturnIndex();
   testStack();
   testStackReset();
   testStackInterleaved();
